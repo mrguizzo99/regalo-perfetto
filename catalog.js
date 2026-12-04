@@ -1153,6 +1153,7 @@ export function buildCustomInterestGiftCard(customInterest, occasionId, budgetFi
   return {
     id: `custom-${lower.replace(/\s+/g, '-')}`,
     isCustomGenerated: true,
+    image: './images/products/custom-verified.webp',
     brand: 'Ricerca Scudo Anti-Fake',
     model: term,
     title: `Migliori Idee Verificate: ${term}`,
@@ -1174,3 +1175,10 @@ export function buildCustomInterestGiftCard(customInterest, occasionId, budgetFi
       : 'Per questa categoria consigliamo Amazon.it (4★+ / Venduto da Amazon) per massima tutela.'
   };
 }
+
+export function getProductImage(item) {
+  if (item.image) return item.image;
+  if (item.isCustomGenerated) return './images/products/custom-verified.webp';
+  return `./images/products/${item.id}.webp`;
+}
+

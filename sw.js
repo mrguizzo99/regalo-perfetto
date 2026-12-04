@@ -1,4 +1,4 @@
-const CACHE_NAME = 'regalo-perfetto-v1';
+const CACHE_NAME = 'regalo-perfetto-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -30,18 +30,37 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
+
+  const url = new URL(event.request.url);
+  const isImage = url.pathname.includes('/images/') || url.pathname.includes('/icons/');
+
+  if (isImage) {
+    // Cache-first for optimized static images & icons
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return response;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first with offline cache fallback for HTML, CSS, and JS
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

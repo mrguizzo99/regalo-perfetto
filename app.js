@@ -11,7 +11,8 @@ import {
   buildAmazonUrl,
   buildLdlcUrl,
   buildAliExpressUrl,
-  buildCustomInterestGiftCard
+  buildCustomInterestGiftCard,
+  getProductImage
 } from './catalog.js';
 
 const STORAGE_KEY = 'regalo_perfetto_v1';
@@ -396,11 +397,28 @@ function renderGiftCardHtml(item) {
        </div>`
     : '';
 
+  const imgSrc = getProductImage(item);
+
   return `
     <article class="gift-card">
       <div>
+        <div class="gift-image-stage">
+          <span class="stage-cat-badge" aria-hidden="true">${iconSvg}</span>
+          <img
+            src="${escapeHtml(imgSrc)}"
+            alt="${escapeHtml(item.brand + ' ' + item.title)}"
+            class="gift-product-img"
+            width="320"
+            height="220"
+            loading="lazy"
+            decoding="async"
+          />
+          <button type="button" class="save-gift-btn ${isSaved ? 'saved' : ''}" data-save-gift="${escapeHtml(item.id)}" aria-label="Salva nei preferiti">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+
         <div class="gift-card-top">
-          <div class="gift-visual-badge">${iconSvg}</div>
           <div class="gift-meta-head">
             <div class="gift-brand-row">
               <span class="brand-verified-pill">
@@ -411,9 +429,6 @@ function renderGiftCardHtml(item) {
             </div>
             <h3 class="gift-title">${escapeHtml(item.title)}</h3>
           </div>
-          <button type="button" class="save-gift-btn ${isSaved ? 'saved' : ''}" data-save-gift="${escapeHtml(item.id)}" aria-label="Salva nei preferiti">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </button>
         </div>
 
         <p class="gift-description" style="margin-top: 11px;">${escapeHtml(item.description)}</p>
