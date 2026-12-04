@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Regalo Perfetto — Idee Regalo di Qualità Verificata</title>
+  <meta name="description" content="Trova il regalo perfetto per Natale, Compleanno e Matrimonio in base a nome e interessi. Solo brand ufficiali e venditori verificati su Amazon.it, LDLC e AliExpress." />
+  <meta name="theme-color" content="#f9f4ee" />
+
+  <!-- iPhone / iOS Home Screen PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Regalo Perfetto" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Modern Rounded Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="toast-pill" class="toast-pill" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Frosted Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-lockup">
+          <img src="./icons/apple-touch-icon.png" alt="Icona Regalo Perfetto" class="brand-icon" width="42" height="42" />
+          <div class="brand-text">
+            <h1>Regalo Perfetto</h1>
+            <span class="brand-subtitle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Store Verificati
+            </span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="open-install-btn" class="install-pill-btn" aria-label="Installa su iPhone">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg>
+            <span>iPhone</span>
+          </button>
+          <button type="button" id="theme-toggle-btn" class="icon-pill-btn" aria-label="Cambia tema chiaro/scuro"></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================================
+           TAB 1: ESPLORA IDEE REGALO
+           ================================================================ -->
+      <section id="view-explore" class="view-section active" aria-label="Trova idee regalo">
+        <!-- Saved Profiles Quick Strip -->
+        <div class="profiles-strip-wrap">
+          <div id="profiles-strip" class="profiles-strip" aria-label="Persone salvate"></div>
+        </div>
+
+        <!-- Step 1: Recipient Name & Occasion -->
+        <div class="card-panel">
+          <div class="section-header">
+            <span class="section-label">
+              <span class="section-label-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              A chi è dedicato il regalo?
+            </span>
+          </div>
+
+          <div class="recipient-row">
+            <div class="rounded-input-wrap">
+              <span class="rounded-input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
+              </span>
+              <input
+                type="text"
+                id="person-name-input"
+                class="rounded-input"
+                placeholder="Nome (es. Marco, Sara, Sposi...)"
+                autocomplete="off"
+                maxlength="36"
+              />
+              <button type="button" id="clear-name-btn" class="clear-input-btn" aria-label="Cancella nome" style="display: none;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <button type="button" id="save-person-btn" class="save-person-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span>Salva</span>
+            </button>
+          </div>
+
+          <!-- Occasion Selector -->
+          <div class="section-header" style="margin-top: 18px; margin-bottom: 10px;">
+            <span class="section-label">
+              <span class="section-label-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              Scegli la ricorrenza
+            </span>
+          </div>
+          <div id="occasion-grid" class="occasion-grid" role="group" aria-label="Ricorrenze"></div>
+        </div>
+
+        <!-- Step 2: Preset & Custom Interests -->
+        <div class="card-panel">
+          <div class="section-header">
+            <span class="section-label">
+              <span class="section-label-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              Interessi e passioni
+            </span>
+            <button type="button" id="clear-interests-btn" class="reset-mini-btn">Azzera</button>
+          </div>
+
+          <div id="interests-wrap" class="interests-wrap" role="group" aria-label="Elenco interessi suggeriti"></div>
+
+          <!-- Customizable Interests -->
+          <div class="custom-interest-box">
+            <form id="custom-interest-form" class="custom-input-row">
+              <input
+                type="text"
+                id="custom-interest-input"
+                class="rounded-input"
+                placeholder="Aggiungi interesse personalizzato (es. Vinili, Padel...)"
+                autocomplete="off"
+                maxlength="40"
+              />
+              <button type="submit" id="add-custom-interest-btn" class="add-pill-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Aggiungi</span>
+              </button>
+            </form>
+
+            <div id="quick-suggestions-row" class="quick-suggestions-row"></div>
+            <div id="custom-tags-active" class="custom-tags-active"></div>
+          </div>
+        </div>
+
+        <!-- Budget & Anti-Fake Controls -->
+        <div class="filters-bar">
+          <div class="budget-strip" role="group" aria-label="Fascia di budget">
+            <button type="button" class="budget-pill active" data-budget="all" id="budget-all">Qualsiasi budget</button>
+            <button type="button" class="budget-pill" data-budget="under50" id="budget-under50">Fino a 50 €</button>
+            <button type="button" class="budget-pill" data-budget="50to150" id="budget-50to150">50 – 150 €</button>
+            <button type="button" class="budget-pill" data-budget="over150" id="budget-over150">Oltre 150 €</button>
+          </div>
+
+          <div class="trust-banner">
+            <div class="trust-banner-left">
+              <span class="trust-shield-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <div class="trust-banner-copy">
+                <strong>Scudo Anti-Fake Attivo</strong>
+                <span>Solo modelli ufficiali, LDLC diretto e Official Store</span>
+              </div>
+            </div>
+            <button type="button" id="amazon-direct-toggle" class="amazon-direct-toggle" aria-pressed="false">
+              Solo Venduto da Amazon
+            </button>
+          </div>
+        </div>
+
+        <!-- Recommendations Feed -->
+        <div class="results-header">
+          <h2 id="results-heading">Consigliati per Natale</h2>
+          <span id="results-count" class="results-count"></span>
+        </div>
+
+        <div id="gifts-grid" class="gifts-grid"></div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: PERSONE SALVATE
+           ================================================================ -->
+      <section id="view-people" class="view-section" aria-label="Persone salvate">
+        <div class="results-header">
+          <h2>Persone &amp; Liste</h2>
+        </div>
+        <div id="people-list-container"></div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: REGALI PREFERITI / SALVATI
+           ================================================================ -->
+      <section id="view-saved" class="view-section" aria-label="Regali salvati">
+        <div class="results-header">
+          <h2>Idee Salvate</h2>
+          <button type="button" id="share-wishlist-btn" class="pill-action-btn primary" style="display: none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Condividi</span>
+          </button>
+        </div>
+        <div id="saved-gifts-container"></div>
+      </section>
+
+      <!-- ================================================================
+           TAB 4: SCUDO QUALITÀ & ANTI-FAKE
+           ================================================================ -->
+      <section id="view-trust" class="view-section" aria-label="Criteri Anti-Fake e Venditori Verificati">
+        <div class="results-header">
+          <h2>Zero Annunci Fake</h2>
+        </div>
+
+        <div class="guide-card">
+          <h3>
+            <span class="section-label-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            Come selezioniamo regali e link
+          </h3>
+          <ul class="guide-list">
+            <li><strong>Catalogo 100% Brand Reali:</strong> Nessun prodotto white-label dropshipping, nessuna memoria flash dalla capacità contraffatta e nessun gadget senza certificazione CE.</li>
+            <li><strong>Amazon.it Verificato:</strong> Tutti i link includono il filtro recensioni certificate <strong>4★ e più</strong>. Attivando <em>“Solo Venduto da Amazon”</em> restringi i risultati ai soli articoli venduti e spediti direttamente da Amazon.it.</li>
+            <li><strong>LDLC (Specialista High-Tech UE):</strong> A differenza dei marketplace aperti, LDLC vende direttamente dal proprio magazzino europeo con assistenza tecnica premiata e garanzia estesa su componenti PC, periferiche e audio.</li>
+            <li><strong>AliExpress Protetto (Solo Official Store):</strong> Mostriamo il link AliExpress <em>esclusivamente</em> per i produttori che gestiscono direttamente il proprio Flagship Store ufficiale sulla piattaforma (es. UGREEN, Anker, 8BitDo, Keychron, Timemore, Nitecore, Edifier). Per marchi soggetti a imitazioni (Apple, Sony, LEGO, Le Creuset) il link viene bloccato automaticamente.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>
+            <span class="section-label-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            3 controlli rapidi prima del pagamento
+          </h3>
+          <ul class="guide-list">
+            <li>Su <strong>Amazon.it</strong> controlla sotto il pulsante Acquista la dicitura <em>“Venduto da Amazon”</em> oppure lo Store ufficiale del marchio produttore.</li>
+            <li>Su <strong>AliExpress</strong> verifica sempre l’etichetta <strong>Brand+</strong>, <strong>Official Store</strong> o <strong>Choice</strong> accanto al nome del negozio.</li>
+            <li>Per schede SD, SSD e power bank diffida sempre da capacità irrealistiche a pochi euro: scegli solo Crucial, SanDisk, Samsung, Anker o UGREEN.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Rounded Bottom Navigation Dock -->
+  <nav class="bottom-dock-wrap" aria-label="Navigazione principale">
+    <div class="bottom-dock">
+      <button type="button" class="dock-tab active" data-tab="explore" id="nav-explore">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Esplora</span>
+      </button>
+
+      <button type="button" class="dock-tab" data-tab="people" id="nav-people">
+        <span id="dock-people-badge" class="dock-badge" style="display: none;">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Persone</span>
+      </button>
+
+      <button type="button" class="dock-tab" data-tab="saved" id="nav-saved">
+        <span id="dock-saved-badge" class="dock-badge" style="display: none;">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Salvati</span>
+      </button>
+
+      <button type="button" class="dock-tab" data-tab="trust" id="nav-trust">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>Anti-Fake</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- iPhone Safari Install Bottom Sheet -->
+  <div id="install-sheet-backdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <h3 id="install-sheet-title" style="margin: 0 0 6px; font-size: 1.08rem; font-weight: 800;">
+        Installa Regalo Perfetto su iPhone
+      </h3>
+      <p style="margin: 0; font-size: 0.84rem; color: var(--ink-secondary);">
+        Usala a schermo intero come un’app nativa con icona dedicata sulla schermata Home:
+      </p>
+
+      <div class="sheet-steps">
+        <div class="sheet-step">
+          <span class="step-num">1</span>
+          <span>Apri questa pagina in <strong>Safari</strong> sul tuo iPhone.</span>
+        </div>
+        <div class="sheet-step">
+          <span class="step-num">2</span>
+          <span>Tocca l’icona <strong>Condividi</strong> (quadrato con freccia verso l’alto) nella barra in basso.</span>
+        </div>
+        <div class="sheet-step">
+          <span class="step-num">3</span>
+          <span>Scorri e scegli <strong>“Aggiungi alla schermata Home”</strong>.</span>
+        </div>
+      </div>
+
+      <button type="button" id="close-install-sheet-btn" class="save-person-btn" style="width: 100%; justify-content: center;">
+        Perfetto, ho capito
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
